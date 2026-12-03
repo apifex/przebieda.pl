@@ -33,6 +33,12 @@ p { margin: 0 0 1.2rem; }
   background: var(--akcent); color: var(--tlo); font: italic 500 2.1rem/1 "Nag", serif; margin-bottom: 2rem;
   box-shadow: 0 0 0 6px var(--tlo), 0 0 0 7px var(--linia); transform: rotate(-4deg);
 }
+.gora { display: flex; justify-content: space-between; align-items: flex-start; }
+.jezyk-link {
+  font-size: .85rem; text-decoration: none; color: var(--tekst); background: var(--karta);
+  border: 1px solid var(--linia); border-radius: 999px; padding: .2rem .85rem; margin-top: .4rem;
+}
+.jezyk-link:hover { border-color: var(--akcent); color: var(--akcent); }
 h1 { font: 400 clamp(2.6rem, 7vw, 3.9rem)/1.1 "Nag", Georgia, serif; letter-spacing: -.02em; margin: 0 0 1.6rem; }
 h1 .imie { font-style: italic; position: relative; white-space: nowrap; }
 h1 .imie svg { position: absolute; left: -2%; bottom: -.16em; width: 104%; height: .32em; overflow: visible; }
