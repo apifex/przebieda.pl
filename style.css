@@ -1,31 +1,101 @@
+/* przebieda.pl: wspólny styl. Fonty: Noto Serif / Noto Serif Display (OFL), hostowane w /fonty. */
+@font-face { font-family: "Nag"; src: url("/fonty/display-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Nag"; src: url("/fonty/display-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Nag"; src: url("/fonty/display-medium-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Txt"; src: url("/fonty/serif-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Txt"; src: url("/fonty/serif-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
 :root {
-  --tlo: #fbfaf7; --tekst: #1f2328; --cichy: #5b6168; --akcent: #2f6f5e; --linia: #e4e1da;
+  --tlo: #fbf3ea; --tlo2: #f6e7d8; --tekst: #3a2e27; --cichy: #8a7568;
+  --akcent: #c8553d; --marker: #ffd7a8; --szalwia: #dfe6d3; --karta: #fffaf4; --linia: #ecdccb;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --tlo: #15171a; --tekst: #e7e5e0; --cichy: #9aa0a6; --akcent: #7cc4ad; --linia: #2a2d31; }
+  :root {
+    --tlo: #1d1714; --tlo2: #261e19; --tekst: #f1e4d6; --cichy: #a8958a;
+    --akcent: #f08a6c; --marker: #6b3a22; --szalwia: #2b3227; --karta: #241c18; --linia: #3a2e27;
+  }
 }
+
 * { box-sizing: border-box; }
-html { font-size: 17px; }
+html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--tlo); color: var(--tekst);
-  font: 1rem/1.65 ui-serif, Georgia, "Iowan Old Style", serif;
-  display: flex; min-height: 100vh; flex-direction: column;
+  margin: 0; color: var(--tekst); font: 1.12rem/1.75 "Txt", Georgia, serif; -webkit-font-smoothing: antialiased;
+  background: radial-gradient(60rem 40rem at 85% -10%, var(--tlo2), transparent 70%), var(--tlo); min-height: 100vh;
 }
-main { width: min(42rem, 100% - 3rem); margin: 0 auto; padding: 5rem 0 3rem; flex: 1; }
-h1 { font: 600 2rem/1.2 ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; margin: 0 0 1rem; }
-h2 { font: 600 1.05rem/1.3 ui-sans-serif, system-ui, sans-serif; margin: 2.2rem 0 0.5rem; }
-p, li { color: var(--tekst); }
-.cichy { color: var(--cichy); }
-a { color: var(--akcent); text-underline-offset: 0.18em; }
-ul { padding-left: 1.2rem; }
-li + li { margin-top: 0.35rem; }
-code { font: 0.9em ui-monospace, monospace; }
-nav.jezyk { font: 0.85rem ui-sans-serif, system-ui, sans-serif; margin-bottom: 2.5rem; }
-nav.jezyk a { margin-right: 0.8rem; }
-section + section { border-top: 1px solid var(--linia); margin-top: 3rem; padding-top: 2rem; }
+a { color: var(--akcent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.list { width: min(40rem, 100% - 2.6rem); margin: 0 auto; padding: 5.5rem 0 3rem; }
+p { margin: 0 0 1.2rem; }
+
+/* Powitanie */
+.awatar {
+  width: 4.2rem; height: 4.2rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--akcent); color: var(--tlo); font: italic 500 2.1rem/1 "Nag", serif; margin-bottom: 2rem;
+  box-shadow: 0 0 0 6px var(--tlo), 0 0 0 7px var(--linia); transform: rotate(-4deg);
+}
+h1 { font: 400 clamp(2.6rem, 7vw, 3.9rem)/1.1 "Nag", Georgia, serif; letter-spacing: -.02em; margin: 0 0 1.6rem; }
+h1 .imie { font-style: italic; position: relative; white-space: nowrap; }
+h1 .imie svg { position: absolute; left: -2%; bottom: -.16em; width: 104%; height: .32em; overflow: visible; }
+h1 .imie path {
+  fill: none; stroke: var(--akcent); stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 400; stroke-dashoffset: 400; animation: rysuj 1.2s .4s ease-out forwards;
+}
+@keyframes rysuj { to { stroke-dashoffset: 0; } }
+.mark {
+  background: linear-gradient(100deg, transparent .2em, var(--marker) .2em, var(--marker) calc(100% - .2em), transparent calc(100% - .2em));
+  background-size: 100% 62%; background-position: 0 85%; background-repeat: no-repeat; padding: 0 .15em;
+}
+
+/* Czym się zajmuję */
+h2 { font: italic 400 1.6rem/1.3 "Nag", Georgia, serif; margin: 3.4rem 0 1.2rem; }
+.rzeczy { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; }
+.rzeczy li {
+  background: var(--karta); border: 1px solid var(--linia); border-radius: 1.1rem; padding: 1.1rem 1.3rem;
+  display: grid; grid-template-columns: 2.6rem 1fr; gap: .9rem; align-items: start; font-size: 1.02rem; line-height: 1.6;
+}
+.rzeczy li:nth-child(2) { transform: rotate(.4deg); }
+.rzeczy li:nth-child(3) { transform: rotate(-.35deg); }
+.rzeczy .ikona { width: 2.6rem; height: 2.6rem; border-radius: .8rem; background: var(--szalwia); display: grid; place-items: center; }
+.rzeczy svg { width: 1.35rem; height: 1.35rem; stroke: var(--tekst); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rzeczy b { display: block; font-size: 1.05rem; }
+.rzeczy .opis { color: var(--cichy); }
+
+/* Teraz */
+.teraz { margin-top: 3.4rem; padding: 1.3rem 1.4rem; border-radius: 1.1rem; background: var(--szalwia); font-size: 1rem; line-height: 1.65; }
+.teraz strong { font: italic 500 1.15rem/1 "Nag", serif; margin-right: .4rem; }
+
+/* Kontakt */
+.kontakt { margin-top: 3.4rem; }
+.kontakt .mail {
+  display: inline-flex; align-items: center; gap: .6rem; font: italic 400 clamp(1.5rem, 5vw, 2.1rem)/1.2 "Nag", serif;
+  color: var(--tekst); text-decoration: none; border-bottom: 2px solid var(--akcent); padding-bottom: .15rem;
+}
+.kontakt .mail:hover { color: var(--akcent); }
+.podpis { margin-top: 2.6rem; font: italic 400 1.7rem/1 "Nag", serif; color: var(--akcent); transform: rotate(-3deg); display: inline-block; }
+
+/* Polityka prywatności */
+.powrot { font-size: .95rem; text-decoration: none; display: inline-block; margin-bottom: 2.2rem; }
+.powrot:hover { text-decoration: underline; }
+nav.jezyk { display: flex; gap: .5rem; margin: 0 0 3rem; }
+nav.jezyk a {
+  font-size: .9rem; text-decoration: none; color: var(--tekst); background: var(--karta);
+  border: 1px solid var(--linia); border-radius: 999px; padding: .2rem .9rem;
+}
+nav.jezyk a:hover { border-color: var(--akcent); color: var(--akcent); }
+.dokument h1 { font-size: clamp(2.2rem, 6vw, 3.1rem); margin-bottom: .6rem; }
+.dokument h2 { font-size: 1.35rem; margin: 2.4rem 0 .6rem; }
+.dokument ul { padding-left: 1.2rem; margin: 0 0 1.2rem; }
+.dokument li + li { margin-top: .4rem; }
+.dokument li::marker { color: var(--akcent); }
+.cichy { color: var(--cichy); font-size: .95rem; }
+code { font: .85em ui-monospace, "SF Mono", Menlo, monospace; background: var(--szalwia); padding: .1em .35em; border-radius: .35em; }
+.dokument section + section { margin-top: 4rem; padding-top: 3rem; border-top: 1px dashed var(--linia); }
+
 footer {
-  width: min(42rem, 100% - 3rem); margin: 0 auto; padding: 1.5rem 0 2.5rem;
-  border-top: 1px solid var(--linia); font: 0.85rem ui-sans-serif, system-ui, sans-serif; color: var(--cichy);
+  width: min(40rem, 100% - 2.6rem); margin: 0 auto; padding: 1.6rem 0 2.6rem; border-top: 1px dashed var(--linia);
+  font-size: .85rem; color: var(--cichy); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem;
 }
 footer a { color: var(--cichy); }
+
+@media (max-width: 600px) { .list { padding-top: 3.2rem; } body { font-size: 1.04rem; } }
+@media (prefers-reduced-motion: reduce) { h1 .imie path { animation: none; stroke-dashoffset: 0; } }
