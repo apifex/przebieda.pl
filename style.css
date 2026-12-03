@@ -1,0 +1,31 @@
+:root {
+  --tlo: #fbfaf7; --tekst: #1f2328; --cichy: #5b6168; --akcent: #2f6f5e; --linia: #e4e1da;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --tlo: #15171a; --tekst: #e7e5e0; --cichy: #9aa0a6; --akcent: #7cc4ad; --linia: #2a2d31; }
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0; background: var(--tlo); color: var(--tekst);
+  font: 1rem/1.65 ui-serif, Georgia, "Iowan Old Style", serif;
+  display: flex; min-height: 100vh; flex-direction: column;
+}
+main { width: min(42rem, 100% - 3rem); margin: 0 auto; padding: 5rem 0 3rem; flex: 1; }
+h1 { font: 600 2rem/1.2 ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; margin: 0 0 1rem; }
+h2 { font: 600 1.05rem/1.3 ui-sans-serif, system-ui, sans-serif; margin: 2.2rem 0 0.5rem; }
+p, li { color: var(--tekst); }
+.cichy { color: var(--cichy); }
+a { color: var(--akcent); text-underline-offset: 0.18em; }
+ul { padding-left: 1.2rem; }
+li + li { margin-top: 0.35rem; }
+code { font: 0.9em ui-monospace, monospace; }
+nav.jezyk { font: 0.85rem ui-sans-serif, system-ui, sans-serif; margin-bottom: 2.5rem; }
+nav.jezyk a { margin-right: 0.8rem; }
+section + section { border-top: 1px solid var(--linia); margin-top: 3rem; padding-top: 2rem; }
+footer {
+  width: min(42rem, 100% - 3rem); margin: 0 auto; padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--linia); font: 0.85rem ui-sans-serif, system-ui, sans-serif; color: var(--cichy);
+}
+footer a { color: var(--cichy); }

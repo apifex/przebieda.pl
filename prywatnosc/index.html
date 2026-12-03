@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polityka prywatności · przebieda.pl</title>
+  <meta name="description" content="Polityka prywatności aplikacji homeserver-poczta.">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+<body>
+  <main>
+    <nav class="jezyk"><a href="#pl">Polski</a><a href="#en">English</a></nav>
+
+    <section id="pl">
+      <h1>Polityka prywatności</h1>
+      <p class="cichy">Aplikacja „homeserver-poczta” · ostatnia zmiana: 3 grudnia 2026</p>
+
+      <h2>Czym jest aplikacja</h2>
+      <p>„homeserver-poczta” to prywatne narzędzie działające na domowym serwerze właściciela domeny przebieda.pl.
+        Służy wyłącznie właścicielowi, do jego własnej skrzynki. Nie jest udostępniane innym osobom.</p>
+
+      <h2>Jakie dane z Google</h2>
+      <ul>
+        <li>Wiadomości Gmail z ostatnich 7 dni, wyłącznie do odczytu (uprawnienie <code>gmail.readonly</code>).</li>
+        <li>Jeśli zostanie włączone: tworzenie szkiców odpowiedzi (<code>gmail.compose</code>). Aplikacja tylko
+          zapisuje szkic; nigdy sama nie wysyła wiadomości.</li>
+      </ul>
+
+      <h2>Do czego są używane</h2>
+      <p>Wyłącznie do porannego podsumowania skrzynki i przypomnień dla właściciela. Aplikacja nie wykorzystuje danych do reklam
+        ani profilowania i ich nie sprzedaje.</p>
+
+      <h2>Przechowywanie</h2>
+      <ul>
+        <li>Token dostępu jest przechowywany wyłącznie na serwerze właściciela, z dostępem tylko dla administratora.</li>
+        <li>Treść wiadomości nie jest zapisywana na stałe. Raport i dane potrzebne do jego przygotowania są usuwane
+          po 7 dniach.</li>
+      </ul>
+
+      <h2>Przekazywanie danych</h2>
+      <p>Treść wiadomości jest przetwarzana przez model AI Google (Gemini) wyłącznie w celu przygotowania
+        podsumowania dla właściciela, na zasadach Google dotyczących tej usługi. Dane nie są przekazywane nikomu innemu.</p>
+
+      <h2>Zgodność z zasadami Google</h2>
+      <p>Wykorzystanie i przekazywanie informacji otrzymanych z interfejsów API Google jest zgodne z
+        <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+        w tym z wymaganiami Limited Use.</p>
+
+      <h2>Cofnięcie dostępu</h2>
+      <p>Konto Google → Security → Third-party connections → homeserver-poczta → Delete all connections.
+        Po cofnięciu dostępu aplikacja nie może pobrać żadnych nowych danych.</p>
+    </section>
+
+    <section id="en" lang="en">
+      <h1>Privacy policy</h1>
+      <p class="cichy">“homeserver-poczta” app · last updated: December 3, 2026</p>
+
+      <h2>What the app is</h2>
+      <p>“homeserver-poczta” is a private tool running on the home server of the owner of przebieda.pl.
+        It is used only by the owner, for the owner’s own mailbox, and is not offered to anyone else.</p>
+
+      <h2>Google data accessed</h2>
+      <ul>
+        <li>Gmail messages from the last 7 days, read-only (<code>gmail.readonly</code> scope).</li>
+        <li>If enabled: creating reply drafts (<code>gmail.compose</code>). The app only saves drafts; it never
+          sends messages on its own.</li>
+      </ul>
+
+      <h2>How the data is used</h2>
+      <p>Only to produce a morning mailbox summary and reminders for the owner. The app does not use the data for
+        advertising or profiling, and never sells it.</p>
+
+      <h2>Storage</h2>
+      <ul>
+        <li>The access token is stored only on the owner’s server, accessible to the administrator only.</li>
+        <li>Message content is not stored permanently. The summary and the data used to prepare it are deleted
+          after 7 days.</li>
+      </ul>
+
+      <h2>Sharing</h2>
+      <p>Message content is processed by Google’s AI model (Gemini) solely to prepare the summary for the owner,
+        under Google’s terms for that service. It is not shared with anyone else.</p>
+
+      <h2>Compliance</h2>
+      <p>The app’s use and transfer of information received from Google APIs adheres to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+        including the Limited Use requirements.</p>
+
+      <h2>Revoking access</h2>
+      <p>Google Account → Security → Third-party connections → homeserver-poczta → Delete all connections.
+        Once revoked, the app cannot fetch any new data.</p>
+    </section>
+  </main>
+  <footer>
+    <a href="/">przebieda.pl</a>
+  </footer>
+</body>
+</html>
